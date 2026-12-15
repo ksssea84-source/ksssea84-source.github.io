@@ -1,0 +1,17 @@
+# KIM'S LAB | NEWS EDITOR
+# To publish: add a post below this comment block, then commit changes to main.
+# Separate posts with a line containing only three hyphens (---).
+# Date and Title are required. Image and Link are optional.
+# Body text goes below the Title (or optional fields). Use blank lines for paragraphs.
+# Images: upload a photo to this repository first, then use its relative path.
+# Only uncomment an example if you intend to publish it. Do not include private data.
+#
+# Example format (replace the sample text and remove the leading #):
+# ---
+# Date: 2026-12-15
+# Title: Your news headline
+# Image: images/conference.jpg
+# Link: https://example.com/
+#
+# Write your news here in English. You can add multiple paragraphs.
+# ---
