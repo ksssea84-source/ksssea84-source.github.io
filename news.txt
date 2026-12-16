@@ -1,4 +1,4 @@
-# KIM'S LAB | NEWS EDITOR
+# Kim LAB | NEWS EDITOR
 # To publish: add a post below this comment block, then commit changes to main.
 # Separate posts with a line containing only three hyphens (---).
 # Date and Title are required. Image and Link are optional.
