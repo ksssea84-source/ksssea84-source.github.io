@@ -18,7 +18,6 @@
 .page-links a{border:1px solid #93b7c3;border-radius:3px;color:#fff;text-decoration:none;padding:9px 16px;font-weight:650;font-size:14px}
 .page-links a:hover{background:#18394e}
 nav a[aria-current="page"]{color:var(--teal);text-decoration:underline;text-underline-offset:5px}
-#alumni .news-empty{margin-top:24px}
 @media(max-width:560px){.page-intro .wrap{padding-top:36px;padding-bottom:40px}}
 </style>
 <script type="application/ld+json">{
@@ -40,7 +39,7 @@ nav a[aria-current="page"]{color:var(--teal);text-decoration:underline;text-unde
 <body><a class="skip" href="#main">Skip to content</a><header><div class="wrap nav"><a href="/#home" class="brand" aria-label="Kim LAB home"><span class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 3v26M6 17 25 3M6 17l19 12" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><circle cx="26" cy="3" r="2" fill="currentColor"/><circle cx="26" cy="29" r="2" fill="currentColor"/></svg></span><span><strong>Kim LAB</strong><small>Neuroscience &amp; Cancer Research</small></span></a><nav aria-label="Main navigation"><a href="/#home">Home</a><a href="/#about">About</a><a href="/#research">Research</a><a href="/#programme">Programme</a><a href="/#vision">Vision</a><a href="/#people">People</a><a href="/#publications">Publications</a><a href="/alumni-news.html" aria-current="page">Alumni/News</a><a href="/#contact">Contact</a></nav></div></header>
 <main id="main">
 <div class="hero page-intro" id="top"><div class="wrap"><h1>Alumni/News</h1><div class="page-links"><a href="#alumni">Alumni</a><a href="#news">Lab news</a></div></div></div>
-<section id="alumni"><div class="wrap"><h2>Alumni</h2><p class="lead">Former members of Kim LAB.</p><p class="news-empty">Alumni profiles will be added here.</p></div></section>
+<section id="alumni"><div class="wrap"><div class="news-head"><div><h2>Alumni</h2><p class="lead">Former members of Kim LAB.</p></div><a class="news-manage" href="https://github.com/ksssea84-source/ksssea84-source.github.io/edit/main/alumni.txt" target="_blank" rel="noopener noreferrer">Manage alumni (GitHub) ↗</a></div><div id="alumni-list" class="news-list" aria-live="polite"><p class="lead">Loading alumni profiles…</p></div><noscript><p>Enable JavaScript to view alumni, or <a href="https://github.com/ksssea84-source/ksssea84-source.github.io/blob/main/alumni.txt">read the alumni list on GitHub</a>.</p></noscript></div></section>
 <section id="news" class="alt"><div class="wrap"><div class="news-head"><div><h2>Lab news</h2><p class="lead">Research updates, conference activities and laboratory announcements.</p></div><a class="news-manage" href="https://github.com/ksssea84-source/ksssea84-source.github.io/edit/main/news.txt" target="_blank" rel="noopener noreferrer">Manage news (GitHub) ↗</a></div><div id="news-list" class="news-list" aria-live="polite"><p class="lead">Loading lab news…</p></div><noscript><p>Enable JavaScript to view news, or <a href="https://github.com/ksssea84-source/ksssea84-source.github.io/blob/main/news.txt">read the news archive on GitHub</a>.</p></noscript></div></section>
 </main>
 <footer><div class="wrap"><span>© 2026 Kim LAB</span><span>Translational Neuro-oncology · Spatiotemporal Proteogenomics</span><a href="/#home">← Home</a><a href="#top">Back to top ↑</a></div></footer>
@@ -53,6 +52,43 @@ function safeURL(value,local){if(!value)return null;try{var u=new URL(value,docu
 function parse(text){return text.replace(/^\uFEFF/,"").split(/\r?\n/).filter(function(line){return !/^\s*#/.test(line);}).join("\n").split(/^\s*---\s*$/m).map(function(block){var fields={},body=[],inBody=false;block.trim().split(/\r?\n/).forEach(function(line){var m=!inBody&&line.match(/^(Date|Title|Image|Link):\s*(.*)$/i);if(m){fields[m[1].toLowerCase()]=m[2].trim();}else{if(line.trim()||inBody){inBody=true;body.push(line);}}});fields.body=body.join("\n").trim();return fields;}).filter(function(x){return x.title&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"");}).sort(function(a,b){return b.date.localeCompare(a.date);});}
 function render(posts){list.replaceChildren();if(!posts.length){list.append(element("p","No announcements have been published yet. Please check back for future updates.","news-empty"));return;}posts.forEach(function(post){var article=element("article",undefined,"news-item"),time=element("time",post.date);time.dateTime=post.date;article.append(time,element("h3",post.title));if(post.body)post.body.split(/\n\s*\n/).forEach(function(p){article.append(element("p",p));});var image=safeURL(post.image,true);if(image){var img=element("img");img.src=image;img.alt=post.title;img.loading="lazy";img.addEventListener("error",function(){img.remove();});article.append(img);}var url=safeURL(post.link,false);if(url){var a=element("a","Read more ↗");a.href=url;a.target="_blank";a.rel="noopener noreferrer";article.append(a);}list.append(article);});}
 fetch(new URL("news.txt",document.baseURI),{cache:"no-cache"}).then(function(response){if(!response.ok)throw Error("News unavailable");return response.text();}).then(function(text){render(parse(text));}).catch(function(){list.replaceChildren(element("p","News is temporarily unavailable. Please try refreshing the page.","news-empty"));});
+})();
+</script>
+<script>
+(function(){
+"use strict";
+var list=document.getElementById("alumni-list");
+function element(tag,text,cls){var el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;}
+function safeURL(value,local){if(!value)return null;try{var u=new URL(value,document.baseURI);if(u.protocol==="https:" || (local && u.origin===location.origin && u.protocol==="http:"))return u.href;}catch(e){}return null;}
+function parseAlumni(text){
+  return text.replace(/^\uFEFF/,"").split(/\r?\n/).filter(function(line){return !/^\s*#/.test(line);}).join("\n").split(/^\s*---\s*$/m).map(function(block){
+    var fields={},body=[],inBody=false;
+    block.trim().split(/\r?\n/).forEach(function(line){
+      var m=!inBody&&line.match(/^(Name|Role|Period|Current|Image|Link):\s*(.*)$/i);
+      if(m){fields[m[1].toLowerCase()]=m[2].trim();}
+      else if(line.trim()||inBody){inBody=true;body.push(line);}
+    });
+    fields.body=body.join("\n").trim();return fields;
+  }).filter(function(x){return x.name;});
+}
+function render(profiles){
+  list.replaceChildren();
+  if(!profiles.length){list.append(element("p","No alumni profiles have been published yet.","news-empty"));return;}
+  profiles.forEach(function(profile){
+    var article=element("article",undefined,"news-item");
+    article.append(element("h3",profile.name));
+    var rolePeriod=[profile.role,profile.period].filter(Boolean).join(" · ");
+    if(rolePeriod)article.append(element("p",rolePeriod,"profile-tag"));
+    if(profile.current)article.append(element("p","Current: "+profile.current));
+    if(profile.body)profile.body.split(/\n\s*\n/).forEach(function(p){article.append(element("p",p));});
+    var image=safeURL(profile.image,true);
+    if(image){var img=element("img");img.src=image;img.alt="Portrait of "+profile.name;img.loading="lazy";img.addEventListener("error",function(){img.remove();});article.append(img);}
+    var url=safeURL(profile.link,false);
+    if(url){var a=element("a","Profile ↗");a.href=url;a.target="_blank";a.rel="noopener noreferrer";article.append(a);}
+    list.append(article);
+  });
+}
+fetch(new URL("alumni.txt",document.baseURI),{cache:"no-cache"}).then(function(response){if(!response.ok)throw Error("Alumni unavailable");return response.text();}).then(function(text){render(parseAlumni(text));}).catch(function(){list.replaceChildren(element("p","Alumni profiles are temporarily unavailable. Please try refreshing the page.","news-empty"));});
 })();
 </script>
 </body></html>
