@@ -1,0 +1,22 @@
+# Kim LAB | ALUMNI EDITOR
+# To publish: add a profile below this comment block, then commit changes to main.
+# Separate profiles with a line containing only three hyphens (---).
+# Name is required. Role, Period, Current, Image and Link are optional.
+# Role: former position in Kim LAB. Period: years in the lab.
+# Current: current position or institution.
+# Images: upload a photo to this repository first, then use its relative path.
+# Optional biography text goes after the fields. Use blank lines for paragraphs.
+# Profiles appear in the order entered in this file.
+# Remove leading # from example lines only when replacing them with real details.
+# Only publish information and photos that you have permission to share.
+#
+# ---
+# Name: Full name
+# Role: PhD student
+# Period: 2020–2024
+# Current: Current position and institution
+# Image: images/alumni-photo.jpg
+# Link: https://example.com/
+#
+# Optional biography or research description.
+# ---
